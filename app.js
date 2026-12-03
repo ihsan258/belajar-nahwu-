@@ -231,7 +231,7 @@ function profileView(){
  <div class="lesson-row"><div class="stat-icon yellow"><i data-lucide="refresh-ccw"></i></div><div class="lesson-meta"><b>Reset progres belajar</b><small>Hapus riwayat, nilai, dan poin akun ini.</small></div><button class="btn ghost" id="resetAccount">Reset</button></div>
  <div class="lesson-row"><div class="stat-icon" style="background:#ffe0e0;color:#922"><i data-lucide="user-x"></i></div><div class="lesson-meta"><b>Hapus akun ini</b><small>Hapus profil dan seluruh data lokal akun ini.</small></div><button class="btn danger" id="deleteAccount">Hapus</button></div>
  <p class="password-note">Kata sandi hanya diminta saat reset atau penghapusan akun. Tidak perlu dimasukkan setiap kali masuk.</p></section>
- <section class="panel"><h3 class="panel-title">Instal aplikasi</h3><p class="panel-sub">Pasang Belajar Nahwu di desktop atau ponsel agar lebih mudah dibuka. Instalasi memerlukan browser yang mendukung dan koneksi HTTPS.</p><button class="btn blue full" id="installApp"><i data-lucide="download"></i> Instal aplikasi</button></section>
+ <section class="panel"><h3 class="panel-title">Instal aplikasi</h3><button class="btn blue full" id="installApp"><i data-lucide="download"></i> Instal aplikasi</button></section>
  <section class="panel"><h3 class="panel-title">Penyimpanan & privasi</h3><p class="panel-sub">Akun, foto profil, dan progres disimpan di browser perangkat ini. Belum ada sinkronisasi cloud.</p></section></div>`;
  const pickPhoto=()=>{const input=document.createElement("input");input.type="file";input.accept="image/*";input.onchange=()=>{const file=input.files?.[0];if(!file)return;if(!file.type.startsWith("image/"))return toast("Pilih file gambar yang valid.");if(file.size>8*1024*1024)return toast("Ukuran foto maksimal 8 MB.");const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas"),max=420,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);a.avatar=canvas.toDataURL("image/jpeg",.82);persistAccounts();render();toast("Foto profil berhasil diperbarui.")};img.src=reader.result};reader.readAsDataURL(file)};input.click()};
  $("#changePhoto").onclick=pickPhoto;$("#changePhotoText").onclick=pickPhoto;
@@ -292,10 +292,10 @@ function showInstallInstructions(){
  const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  const isAndroid=/Android/i.test(navigator.userAgent);
  let instructions;
- if(isIOS)instructions="<p>Di iPhone atau iPad, buka halaman ini di Safari, ketuk tombol Bagikan, lalu pilih <b>Tambahkan ke Layar Utama</b>.</p>";
- else if(isAndroid)instructions="<p>Di Android, buka halaman ini di Chrome, ketuk menu <b>⋮</b>, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</p>";
- else instructions="<p>Di desktop, gunakan ikon instal di bilah alamat Chrome/Edge atau pilih <b>Instal aplikasi</b> dari menu browser.</p>";
- modal("Instal aplikasi",`${instructions}<p>Belajar Nahwu bisa dipasang di desktop maupun ponsel pada browser yang mendukung. Jika opsi instal tidak tersedia, pastikan situs dibuka melalui HTTPS dan coba browser yang mendukung instalasi aplikasi web.</p>`,[{label:"Mengerti",class:"btn blue",action:closeModal}]);
+ if(isIOS)instructions="<p>Buka halaman ini di Safari, ketuk <b>Bagikan</b>, lalu pilih <b>Tambahkan ke Layar Utama</b>.</p>";
+ else if(isAndroid)instructions="<p>Buka menu Chrome <b>⋮</b>, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</p>";
+ else instructions="<p>Pilih ikon instal di bilah alamat atau <b>Instal aplikasi</b> dari menu Chrome/Edge.</p>";
+ modal("Instal aplikasi",instructions,[{label:"Mengerti",class:"btn blue",action:closeModal}]);
 }
 async function installApp(){
  if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)return toast("Aplikasi sudah terpasang di perangkat ini.");
