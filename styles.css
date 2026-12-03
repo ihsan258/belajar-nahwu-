@@ -15,6 +15,7 @@
 .grid-two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:18px;margin-top:25px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}.panel-title{font:800 14px "Plus Jakarta Sans";margin:0 0 4px}.panel-sub{font-size:11px;color:var(--muted);margin:0 0 16px}
 .lesson-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line)}.lesson-row:first-of-type{border-top:0}.lesson-number{width:38px;height:38px;flex:0 0 38px;border-radius:13px;background:var(--surface-2);display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--blue)}.lesson-meta{min-width:0;flex:1}.lesson-meta b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lesson-meta small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.round-action{width:32px;height:32px;border:0;border-radius:11px;background:var(--surface-2);color:var(--blue);display:grid;place-items:center}.round-action svg{width:15px}
 .progress-track{height:8px;background:var(--surface-2);border-radius:20px;overflow:hidden}.progress-track i{display:block;height:100%;background:var(--yellow);border-radius:20px}.progress-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:8px 0 15px}
+.grid-two > .panel:first-child > .progress-track{margin-bottom:14px}
 .unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.unit-card{border:1px solid var(--line);border-radius:19px;background:var(--surface);padding:18px;text-align:left;color:var(--ink);transition:transform .18s,border-color .18s}.unit-card:hover{transform:translateY(-2px);border-color:#aaaaff}.unit-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.unit-symbol{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:var(--unit-color);color:#26213f}.unit-symbol svg{width:18px}.unit-card h3{font:800 14px "Plus Jakarta Sans";margin:0 0 5px}.unit-card p{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.5}.unit-card small{font-size:10px;color:var(--muted)}
 .search-box{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);padding:0 14px;border-radius:14px;height:45px;max-width:430px}.search-box svg{width:17px;color:var(--muted)}.search-box input{border:0;outline:0;background:transparent;color:var(--ink);width:100%;font-size:12px}
 .lesson-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lesson-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;text-align:left;color:var(--ink)}.lesson-card:hover{border-color:#a4a4ff}.lesson-card .lesson-number{background:#eeeefe}.lesson-card b{display:block;font-size:11px;line-height:1.4}.lesson-card small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
@@ -178,4 +179,15 @@ button.button-tap{animation:button-tap 360ms cubic-bezier(.2,.8,.2,1)}
  .hero-quote-mode.hero-quote-medium .hero-avatar{width:118px;max-width:35%}
  .hero-quote-mode.hero-quote-long .hero-avatar{width:92px;max-width:27%}
  .hero-quote cite{font-size:11px}
+}
+@media(min-width:761px){
+ .hero-quote-mode{min-height:294px}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .hero-quote-mode .hero-copy{width:calc(100% - 220px);max-width:620px}
+ .hero-quote-mode .hero-quote{max-width:100%;font-size:clamp(16px,2vw,20px)}
+}
+@media(min-width:1001px){
+ .hero-quote-mode .hero-copy{width:min(760px,calc(100% - 270px));max-width:none}
+ .hero-quote-mode .hero-quote{max-width:100%;font-size:clamp(18px,1.8vw,24px)}
 }
