@@ -4,6 +4,7 @@ const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const DB_KEY="rifq.accounts.v1", ACTIVE_KEY="rifq.active.v1";
 const view=$("#view"), overlay=$("#overlay-root");
 let lessons=[], currentLesson=null, quizState=null, activeTab="home", searchTerm="";
+let homeContentMode="greeting";
 let accounts=read(DB_KEY,[]), activeId=localStorage.getItem(ACTIVE_KEY), profileMenu=false;
 let installPrompt=null;
 const palettes=["#b9efd5","#ffb8dc","#ffda55","#c9c9ff","#b8e8f1","#f6d3a9"];
@@ -59,7 +60,12 @@ function passwordInput(id,{autocomplete="off",placeholder="",minlength}={}){
  return `<div class="password-input-wrap"><input id="${esc(id)}" type="password" autocomplete="${esc(autocomplete)}" placeholder="${esc(placeholder)}" ${minlength?`minlength="${minlength}"`:""}><button class="password-toggle" type="button" data-password-toggle aria-label="Tampilkan kata sandi" aria-pressed="false"><i data-lucide="eye"></i></button></div>`;
 }
 function activeLessons(){const d=state().done;return lessons.filter(l=>!d.includes(l.id))}
-function setNav(tab){activeTab=tab==="practice"?"learn":tab;render()}
+function setNav(tab){
+ const next=tab==="practice"?"learn":tab;
+ if(next===activeTab)return;
+ homeContentMode=next==="home"?"quote":"greeting";
+ activeTab=next;render();
+}
 function setCrumb(txt){document.body.classList.toggle("quiz-mode",activeTab==="quiz");$("#breadcrumb").innerHTML=esc(txt).replace(" / "," <span>/</span> ")}
 function syncAccount(){
  const a=account();
@@ -90,6 +96,38 @@ function markdown(md){
 }
 function inline(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/[\u0600-\u06FF]+(?:[\s\u060C]+[\u0600-\u06FF]+)*/g,m=>`<span class="ar-in">${m}</span>`)}
 function greeting(name){const h=new Date().getHours();const greet=h<10?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";return `${greet} ${name}`}
+const HOME_QUOTES=[
+ {text:"Ilmu adalah cahaya yang dengannya seseorang dapat membedakan antara kebenaran dan kebatilan.",author:"Syekh Shalih Al-Fauzan"},
+ {text:"Ilmu bukanlah banyaknya riwayat, melainkan cahaya yang Allah letakkan di dalam hati.",author:"Imam Malik"},
+ {text:"Anak-anak hidup dan tumbuh sesuai kodratnya sendiri. Pendidik hanya dapat merawat dan menuntun tumbuhnya kodrat itu.",author:"Ki Hajar Dewantara"},
+ {text:"Ilmu itu lebih baik daripada harta. Ilmu menjagamu, sedangkan engkau harus menjaga harta.",author:"Ali bin Abi Thalib"},
+ {text:"Ilmu adalah apa yang bermanfaat, bukan sekadar apa yang dihafal.",author:"Imam Asy-Syafi'i"},
+ {text:"Barang siapa menempuh jalan untuk mencari ilmu, Allah akan memudahkan baginya jalan menuju surga.",author:"Imam Muslim"},
+ {text:"Sesungguhnya ilmu itu diperoleh dengan belajar.",author:"Imam Al-Bukhari"},
+ {text:"Pendidikan adalah tuntunan di dalam hidup tumbuhnya anak-anak.",author:"Ki Hajar Dewantara"},
+ {text:"Janganlah engkau merasa cukup dengan ilmu yang telah engkau miliki.",author:"Syekh Abdurrazzaq Al-Badr"},
+ {text:"Barang siapa menginginkan dunia, hendaklah dengan ilmu. Barang siapa menginginkan akhirat, hendaklah dengan ilmu.",author:"Imam Asy-Syafi'i"},
+ {text:"Ilmu harus didahulukan sebelum perkataan dan perbuatan.",author:"Imam Al-Bukhari"},
+ {text:"Kalau hidup sekadar hidup, babi di hutan juga hidup. Kalau bekerja sekadar bekerja, kera juga bekerja.",author:"Buya Hamka"},
+ {text:"Jadilah orang yang berilmu, atau orang yang belajar, atau orang yang mendengarkan ilmu, atau orang yang mencintai ilmu. Jangan menjadi golongan kelima sehingga engkau binasa.",author:"Imam Malik"},
+ {text:"Orang yang tidak pernah melakukan kesalahan adalah orang yang tidak pernah mencoba sesuatu yang baru.",author:"B.J. Habibie"},
+ {text:"Ilmu tidak akan memberikan sebagian darinya kepadamu sampai engkau memberikan seluruh kesungguhanmu kepadanya.",author:"Imam Abu Yusuf"},
+ {text:"Ilmu adalah warisan para nabi.",author:"Syekh Abdul Aziz bin Baz"},
+ {text:"Barang siapa tidak tahan dengan lelahnya belajar, maka ia harus tahan dengan perihnya kebodohan.",author:"Imam Asy-Syafi'i"},
+ {text:"Menuntut ilmu merupakan kewajiban bagi setiap muslim.",author:"Imam Muslim"},
+ {text:"Janganlah engkau tergesa-gesa dalam menuntut ilmu, karena ilmu membutuhkan kesabaran dan ketekunan.",author:"Imam An-Nawawi"},
+ {text:"Ing ngarso sung tulodo, ing madya mangun karso, tut wuri handayani.",author:"Ki Hajar Dewantara"},
+ {text:"Ilmu lebih baik daripada ibadah sunah, dan sebaik-baik agama kalian adalah sikap wara'.",author:"Imam Abu Hanifah"},
+ {text:"Ilmu harus diamalkan, karena ilmu tanpa amal tidak akan memberikan manfaat yang sempurna.",author:"Syekh Shalih Al-Utsaimin"},
+ {text:"Apabila Allah menghendaki kebaikan bagi seseorang, Dia akan memberinya pemahaman dalam agama.",author:"Syekh Abdul Aziz bin Baz"},
+ {text:"Barang siapa menempuh jalan untuk mencari ilmu, maka ia sedang menempuh jalan menuju kemuliaan.",author:"Imam Ahmad bin Hanbal"},
+ {text:"Pendidikan bukan hanya tentang memperoleh pengetahuan, tetapi juga membangun karakter dan kepribadian.",author:"Ki Hajar Dewantara"},
+ {text:"Janganlah engkau menuntut ilmu untuk berdebat dengan orang-orang bodoh.",author:"Imam An-Nawawi"},
+ {text:"Sesungguhnya ilmu itu bukanlah dengan banyaknya riwayat, melainkan dengan rasa takut kepada Allah.",author:"Imam Malik"},
+ {text:"Ilmu adalah sesuatu yang lebih baik daripada kekayaan, karena ilmu akan menjagamu.",author:"Ali bin Abi Thalib"},
+ {text:"Perhatikanlah ilmu, karena mempelajarinya karena Allah adalah ibadah.",author:"Syekh Shalih Al-Fauzan"},
+ {text:"Kesuksesan bukanlah akhir dari perjalanan, melainkan awal dari tanggung jawab yang lebih besar.",author:"B.J. Habibie"}
+];
 
 function render(){
  if(!account()){showOnboarding();return}
@@ -108,9 +146,14 @@ function homeView(){
  const d=state().done,percent=Math.round(d.length/lessons.length*100),next=lessons.find(l=>!d.includes(l.id))||lessons[0];
  const latest=lessons.filter(l=>d.includes(l.id)).slice(-3).reverse();
  const st0=state(),wk=weekDays(st0),wn=wk.filter(x=>x.on).length,did=wk.some(x=>x.on&&x.today);
+ const firstHomeVisit=st0.homeVisits===0,showQuote=!firstHomeVisit&&homeContentMode==="quote";
+ const quoteIndex=Number.isInteger(st0.homeQuoteIndex)?st0.homeQuoteIndex:0,quote=HOME_QUOTES[quoteIndex%HOME_QUOTES.length];
+ const quoteSizeClass=quote.text.length<65?"hero-quote-short":quote.text.length<125?"hero-quote-medium":"hero-quote-long";
+ if(firstHomeVisit){st0.homeVisits=1;saveState(st0)}
+ else if(showQuote){st0.homeQuoteIndex=(quoteIndex+1)%HOME_QUOTES.length;saveState(st0)}
  const target=`<section class="panel target"><div class="target-head"><div><h2 class="panel-title">Target belajar</h2><p class="panel-sub">${did?"Hari ini sudah belajar. Mantap!":"Belum belajar hari ini. Satu materi sudah cukup."}</p></div><span class="streak-chip"><i data-lucide="flame"></i>${curStreak(st0)} hari</span></div><div class="week">${wk.map(x=>`<div class="wd ${x.on?"on":""} ${x.today?"today":""}"><i>${x.on?"✓":""}</i><small>${x.l}</small></div>`).join("")}</div><div class="progress-caption"><span>Target minggu ini</span><b>${wn}/5 hari</b></div><div class="progress-track"><i style="width:${Math.min(100,wn/5*100)}%"></i></div></section>`;
  view.innerHTML=`
- <section class="hero"><div class="hero-copy"><div class="eyebrow">MATAN AL-AJRUMIYYAH · RUANG BELAJAR</div><h1>${esc(greeting(account().name))}<br>Boleh nih lanjutin belajar nahwunya.</h1><button class="hero-cta" data-open="${next.id}">Lanjut belajar <i data-lucide="arrow-up-right"></i></button></div><img class="hero-avatar" src="assets/avatar.png" alt="Ilustrasi belajar nahwu"></section>
+ <section class="hero ${showQuote?`hero-quote-mode ${quoteSizeClass}`:""}"><div class="hero-copy"><div class="eyebrow">MATAN AL-AJRUMIYYAH · RUANG BELAJAR</div>${firstHomeVisit?`<h1>Assalamualaikum, ${esc(account().name)}!</h1><p class="hero-welcome">Ahlan wa sahlan!</p>`:showQuote?`<blockquote class="hero-quote"><span>${esc(quote.text)}”</span><cite>~${esc(quote.author)}~</cite></blockquote>`:`<h1>${esc(greeting(account().name))}<br>Boleh nih lanjutin belajar nahwunya.</h1>`}<button class="hero-cta" data-open="${next.id}">${firstHomeVisit?"Mulai belajar":"Lanjut belajar"} <i data-lucide="arrow-up-right"></i></button></div><img class="hero-avatar" src="assets/avatar.png" alt="Ilustrasi belajar nahwu"></section>
  <div class="stats">
   <div class="stat-card"><div class="stat-icon blue"><i data-lucide="book-check"></i></div><div><strong>${d.length}<small style="font-size:12px;color:var(--muted)"> / ${lessons.length}</small></strong><span>Materi selesai</span></div></div>
   <div class="stat-card"><div class="stat-icon yellow"><i data-lucide="sparkles"></i></div><div><strong>${state().xp||0}</strong><span>Total poin belajar</span></div></div>
@@ -275,7 +318,7 @@ async function createAccount(name,password,password2){
  if(password.length<4)return toast("Kata sandi minimal 4 karakter.");
  if(password!==password2)return toast("Ulangan kata sandi belum sama.");
  const hashed=await hashPassword(password);
- const a={id:uid(),name,credential:hashed,avatar:null,data:{done:[],scores:{},wrong:[],streak:1,xp:0}};
+ const a={id:uid(),name,credential:hashed,avatar:null,data:{done:[],scores:{},wrong:[],streak:1,xp:0,homeVisits:0,homeQuoteIndex:0}};
  accounts.push(a);persistAccounts();activeId=a.id;localStorage.setItem(ACTIVE_KEY,activeId);
  const ob=$("#onboarding");if(ob)ob.remove();$("#mobileNav").style.display="";activeTab="home";render();toast("Profil berhasil dibuat. Selamat belajar!");
 }
