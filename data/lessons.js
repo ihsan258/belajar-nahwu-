@@ -118,124 +118,124 @@ window.LESSONS = [
    }
   ]
  },
- {
-  "id": 2,
-  "title": "Pembagian Kalam (أَقْسَامُ الْكَلَامِ)",
-  "section": "Dasar-Dasar Ilmu Nahwu",
-  "content": "**Penjelasan:**\n\nDalam ilmu nahwu, seluruh kata bahasa Arab dibagi menjadi tiga kelompok utama. Pembagian ini sangat penting karena menjadi dasar untuk memahami susunan kalimat bahasa Arab.\n\nKetiga kelompok tersebut adalah isim, fi'il, dan huruf.\n\n**Poin: Pembagian Kalam**\n\nKalam terbagi menjadi tiga:\n\n1. Isim (الاسم).\n2. Fi'il (الْفِعْلُ).\n3. Huruf (الْحَرْفُ).\n\n**1. Isim (الاسم)**\n\nKata yang menunjukkan makna dan tidak terikat dengan waktu.\n\nContoh:\n\n- زَيْدٌ = Zaid.\n- كِتَابٌ = Buku.\n- مَسْجِدٌ = Masjid.\n\n**2. Fi'il (الْفِعْلُ)**\n\nKata yang menunjukkan suatu pekerjaan atau kejadian dan berkaitan dengan waktu.\n\nContoh:\n\n- كَتَبَ = Telah menulis.\n- يَكْتُبُ = Sedang/akan menulis.\n- اُكْتُبْ = Tulislah!\n\n**3. Huruf (الْحَرْفُ)**\n\nKata yang maknanya belum sempurna jika berdiri sendiri dan membutuhkan kata lain untuk melengkapi maknanya.\n\nContoh:\n\n- مِنْ = Dari.\n- إِلَى = Ke.\n- فِي = Di dalam.",
-  "questions": [
-   {
-    "question": "Berapa pembagian utama kalam dalam ilmu nahwu?",
-    "options": [
-     {
-      "label": "A",
-      "text": "Dua."
-     },
-     {
-      "label": "B",
-      "text": "Tiga."
-     },
-     {
-      "label": "C",
-      "text": "Empat."
-     },
-     {
-      "label": "D",
-      "text": "Lima."
-     }
-    ],
-    "answer": "B"
-   },
-   {
-    "question": "Kata كِتَابٌ termasuk kelompok apa?",
-    "options": [
-     {
-      "label": "A",
-      "text": "Fi'il."
-     },
-     {
-      "label": "B",
-      "text": "Huruf."
-     },
-     {
-      "label": "C",
-      "text": "Isim."
-     },
-     {
-      "label": "D",
-      "text": "Fi'il amr."
-     }
-    ],
-    "answer": "C"
-   },
-   {
-    "question": "Kata مِنْ termasuk kelompok apa?",
-    "options": [
-     {
-      "label": "A",
-      "text": "Isim."
-     },
-     {
-      "label": "B",
-      "text": "Fi'il."
-     },
-     {
-      "label": "C",
-      "text": "Huruf."
-     },
-     {
-      "label": "D",
-      "text": "Mashdar."
-     }
-    ],
-    "answer": "C"
-   },
-   {
-    "question": "Sebutkan tiga pembagian kalam beserta pengertiannya!",
-    "options": [
-     {
-      "label": "A",
-      "text": "قَرَأَ: telah membaca; يَقْرَأُ: sedang atau akan membaca; اِقْرَأْ: bacalah."
-     },
-     {
-      "label": "B",
-      "text": "Kasrah: isim mufrad munsharif, jama' taksir munsharif, dan jama' muannats salim; Ya': asmaul khamsah, isim tatsniyah, dan jama' mudzakkar salim; Fathah: isim mamnu' minash-sharf."
-     },
-     {
-      "label": "C",
-      "text": "Isim: kata yang menunjukkan makna tanpa terikat waktu; Fi'il: kata yang menunjukkan pekerjaan atau kejadian yang berkaitan dengan waktu; Huruf: kata yang maknanya membutuhkan kata lain untuk menjadi jelas."
-     },
-     {
-      "label": "D",
-      "text": "Lafzh: sesuatu yang diucapkan; Murakkab: tersusun dari dua kata atau lebih; Mufid: memberikan makna sempurna; Bil-wadh'i: menggunakan bahasa Arab."
-     }
-    ],
-    "answer": "C"
-   },
-   {
-    "question": "Tentukan jenis kata berikut: كِتَابٌ، كَتَبَ، فِي!",
-    "options": [
-     {
-      "label": "A",
-      "text": "الْكِتَابُ: Man'ut; الْجَدِيدُ: Na'at."
-     },
-     {
-      "label": "B",
-      "text": "كِتَابٌ: Isim; كَتَبَ: Fi'il; فِي: Huruf."
-     },
-     {
-      "label": "C",
-      "text": "مِنْ: Huruf; الْبَيْتِ: Isim; # BAGIAN 2 — I'rab dan Tanda-Tandanya; Sumber: Al-Ajrumiyyah, halaman 16–19.&#x20;; al-jurmiyah.pdf"
-     },
-     {
-      "label": "D",
-      "text": "تَحْتَ, karena menunjukkan tempat duduk, yaitu di bawah pohon."
-     }
-    ],
-    "answer": "B"
-   }
-  ]
- },
+{
+ "id": 2,
+ "title": "Pembagian Kalam (أَقْسَامُ الْكَلَامِ)",
+ "section": "Dasar-Dasar Ilmu Nahwu",
+ "content": "**Penjelasan:**\n\nDalam matan Al-Ajrumiyyah, pembahasan ini menyebut tiga jenis kata dalam bahasa Arab, yaitu isim, fi'il, dan huruf. Ketiganya merupakan unsur yang digunakan untuk menyusun kalam (ungkapan atau kalimat).\n\nKarena itu, pembagian ini jangan dipahami bahwa sebuah kalimat lengkap hanya dibagi menjadi salah satu dari tiga kelompok tersebut. Yang diklasifikasikan adalah kata-kata penyusunnya.\n\n**Poin: Tiga Jenis Kata dalam Bahasa Arab**\n\nMatan menyebutkan:\n\nوَأَقْسَامُهُ ثَلَاثَةٌ: اسْمٌ وَفِعْلٌ وَحَرْفٌ جَاءَ لِمَعْنًى\n\nArtinya: Dan pembagiannya ada tiga, yaitu isim, fi'il, dan huruf yang datang untuk suatu makna.\n\nTiga jenis kata tersebut adalah:\n\n1. Isim (الاسم).\n2. Fi'il (الْفِعْلُ).\n3. Huruf (الْحَرْفُ).\n\n**1. Isim (الاسم)**\n\nKata yang menunjukkan suatu makna tanpa terikat dengan waktu.\n\nContoh:\n\n- زَيْدٌ = Zaid.\n- كِتَابٌ = Buku.\n- مَسْجِدٌ = Masjid.\n\n**2. Fi'il (الْفِعْلُ)**\n\nKata yang menunjukkan pekerjaan atau kejadian dan berkaitan dengan waktu.\n\nContoh:\n\n- كَتَبَ = Telah menulis.\n- يَكْتُبُ = Sedang atau akan menulis.\n- اُكْتُبْ = Tulislah!\n\n**3. Huruf (الْحَرْفُ)**\n\nKata yang maknanya menjadi jelas ketika dihubungkan dengan kata lain.\n\nContoh:\n\n- مِنْ = Dari.\n- إِلَى = Ke.\n- فِي = Di dalam.\n\n**Catatan:** Isim, fi'il, dan huruf adalah tiga kategori kata (kalimah) dalam bahasa Arab. Ketiganya dapat menjadi unsur pembentuk kalam.",
+ "questions": [
+  {
+   "question": "Berapa pembagian utama kalam dalam ilmu nahwu?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Dua."
+    },
+    {
+     "label": "B",
+     "text": "Tiga."
+    },
+    {
+     "label": "C",
+     "text": "Empat."
+    },
+    {
+     "label": "D",
+     "text": "Lima."
+    }
+   ],
+   "answer": "B"
+  },
+  {
+   "question": "Kata كِتَابٌ termasuk kelompok apa?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Fi'il."
+    },
+    {
+     "label": "B",
+     "text": "Huruf."
+    },
+    {
+     "label": "C",
+     "text": "Isim."
+    },
+    {
+     "label": "D",
+     "text": "Fi'il amr."
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "question": "Kata مِنْ termasuk kelompok apa?",
+   "options": [
+    {
+     "label": "A",
+     "text": "Isim."
+    },
+    {
+     "label": "B",
+     "text": "Fi'il."
+    },
+    {
+     "label": "C",
+     "text": "Huruf."
+    },
+    {
+     "label": "D",
+     "text": "Mashdar."
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "question": "Sebutkan tiga pembagian kalam beserta pengertiannya!",
+   "options": [
+    {
+     "label": "A",
+     "text": "قَرَأَ: telah membaca; يَقْرَأُ: sedang atau akan membaca; اِقْرَأْ: bacalah."
+    },
+    {
+     "label": "B",
+     "text": "Kasrah: isim mufrad munsharif, jama' taksir munsharif, dan jama' muannats salim; Ya': asmaul khamsah, isim tatsniyah, dan jama' mudzakkar salim; Fathah: isim mamnu' minash-sharf."
+    },
+    {
+     "label": "C",
+     "text": "Isim: kata yang menunjukkan makna tanpa terikat waktu; Fi'il: kata yang menunjukkan pekerjaan atau kejadian yang berkaitan dengan waktu; Huruf: kata yang maknanya membutuhkan kata lain untuk menjadi jelas."
+    },
+    {
+     "label": "D",
+     "text": "Lafzh: sesuatu yang diucapkan; Murakkab: tersusun dari dua kata atau lebih; Mufid: memberikan makna sempurna; Bil-wadh'i: menggunakan bahasa Arab."
+    }
+   ],
+   "answer": "C"
+  },
+  {
+   "question": "Tentukan jenis kata berikut: كِتَابٌ، كَتَبَ، فِي!",
+   "options": [
+    {
+     "label": "A",
+     "text": "الْكِتَابُ: Man'ut; الْجَدِيدُ: Na'at."
+    },
+    {
+     "label": "B",
+     "text": "كِتَابٌ: Isim; كَتَبَ: Fi'il; فِي: Huruf."
+    },
+    {
+     "label": "C",
+     "text": "مِنْ: Huruf; الْبَيْتِ: Isim; # BAGIAN 2 — I'rab dan Tanda-Tandanya; Sumber: Al-Ajrumiyyah, halaman 16–19.&#x20;; al-jurmiyah.pdf"
+    },
+    {
+     "label": "D",
+     "text": "تَحْتَ, karena menunjukkan tempat duduk, yaitu di bawah pohon."
+    }
+   ],
+   "answer": "B"
+  }
+ ]
+},
  {
   "id": 3,
   "title": "Isim (الاسم)",
