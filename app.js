@@ -5,6 +5,7 @@ const DB_KEY="rifq.accounts.v1", ACTIVE_KEY="rifq.active.v1";
 const view=$("#view"), overlay=$("#overlay-root");
 let lessons=[], currentLesson=null, quizState=null, activeTab="home", searchTerm="";
 let accounts=read(DB_KEY,[]), activeId=localStorage.getItem(ACTIVE_KEY), profileMenu=false;
+let installPrompt=null;
 const palettes=["#b9efd5","#ffb8dc","#ffda55","#c9c9ff","#b8e8f1","#f6d3a9"];
 const dictionary=[
 ["Kalam","الْكَلَامُ","Lafaz yang tersusun, memberikan makna sempurna, dan menggunakan bahasa Arab."],
@@ -54,6 +55,9 @@ function profileAvatar(a=account(),size=""){
 }
 function toast(msg){const old=$(".toast");if(old)old.remove();const el=document.createElement("div");el.className="toast";el.textContent=msg;document.body.append(el);setTimeout(()=>el.remove(),2600)}
 function icons(){if(window.lucide)lucide.createIcons()}
+function passwordInput(id,{autocomplete="off",placeholder="",minlength}={}){
+ return `<div class="password-input-wrap"><input id="${esc(id)}" type="password" autocomplete="${esc(autocomplete)}" placeholder="${esc(placeholder)}" ${minlength?`minlength="${minlength}"`:""}><button class="password-toggle" type="button" data-password-toggle aria-label="Tampilkan kata sandi" aria-pressed="false"><i data-lucide="eye"></i></button></div>`;
+}
 function activeLessons(){const d=state().done;return lessons.filter(l=>!d.includes(l.id))}
 function setNav(tab){activeTab=tab==="practice"?"learn":tab;render()}
 function setCrumb(txt){document.body.classList.toggle("quiz-mode",activeTab==="quiz");$("#breadcrumb").innerHTML=esc(txt).replace(" / "," <span>/</span> ")}
@@ -227,11 +231,12 @@ function profileView(){
  <div class="lesson-row"><div class="stat-icon yellow"><i data-lucide="refresh-ccw"></i></div><div class="lesson-meta"><b>Reset progres belajar</b><small>Hapus riwayat, nilai, dan poin akun ini.</small></div><button class="btn ghost" id="resetAccount">Reset</button></div>
  <div class="lesson-row"><div class="stat-icon" style="background:#ffe0e0;color:#922"><i data-lucide="user-x"></i></div><div class="lesson-meta"><b>Hapus akun ini</b><small>Hapus profil dan seluruh data lokal akun ini.</small></div><button class="btn danger" id="deleteAccount">Hapus</button></div>
  <p class="password-note">Kata sandi hanya diminta saat reset atau penghapusan akun. Tidak perlu dimasukkan setiap kali masuk.</p></section>
+ <section class="panel"><h3 class="panel-title">Instal aplikasi</h3><p class="panel-sub">Pasang Belajar Nahwu di desktop atau ponsel agar lebih mudah dibuka. Instalasi memerlukan browser yang mendukung dan koneksi HTTPS.</p><button class="btn blue full" id="installApp"><i data-lucide="download"></i> Instal aplikasi</button></section>
  <section class="panel"><h3 class="panel-title">Penyimpanan & privasi</h3><p class="panel-sub">Akun, foto profil, dan progres disimpan di browser perangkat ini. Belum ada sinkronisasi cloud.</p></section></div>`;
  const pickPhoto=()=>{const input=document.createElement("input");input.type="file";input.accept="image/*";input.onchange=()=>{const file=input.files?.[0];if(!file)return;if(!file.type.startsWith("image/"))return toast("Pilih file gambar yang valid.");if(file.size>8*1024*1024)return toast("Ukuran foto maksimal 8 MB.");const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas"),max=420,scale=Math.min(1,max/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);a.avatar=canvas.toDataURL("image/jpeg",.82);persistAccounts();render();toast("Foto profil berhasil diperbarui.")};img.src=reader.result};reader.readAsDataURL(file)};input.click()};
  $("#changePhoto").onclick=pickPhoto;$("#changePhotoText").onclick=pickPhoto;
  $("#saveProfile").onclick=()=>{const v=$("#profileName").value.trim();if(!v)return toast("Nama tidak boleh kosong.");a.name=v;persistAccounts();render();toast("Profil diperbarui.")};
- $("#changePass").onclick=()=>modal("Ubah kata sandi",`<div class="field"><label>Kata sandi lama</label><input id="pwOld" type="password" autocomplete="current-password"></div><div class="field"><label>Kata sandi baru</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="Minimal 4 karakter"></div><div class="field"><label>Ulangi kata sandi baru</label><input id="pwNew2" type="password" autocomplete="new-password"></div><p id="pwErr" style="color:#d44;min-height:18px;margin:0"></p>`,[{label:"Batal",class:"btn ghost",action:closeModal},{label:"Simpan kata sandi",class:"btn blue",action:async()=>{
+ $("#changePass").onclick=()=>modal("Ubah kata sandi",`<div class="field"><label>Kata sandi lama</label>${passwordInput("pwOld",{autocomplete:"current-password"})}</div><div class="field"><label>Kata sandi baru</label>${passwordInput("pwNew",{autocomplete:"new-password",placeholder:"Minimal 4 karakter",minlength:4})}</div><div class="field"><label>Ulangi kata sandi baru</label>${passwordInput("pwNew2",{autocomplete:"new-password"})}</div><p id="pwErr" style="color:#d44;min-height:18px;margin:0"></p>`,[{label:"Batal",class:"btn ghost",action:closeModal},{label:"Simpan kata sandi",class:"btn blue",action:async()=>{
   const ac=account(),o=$("#pwOld").value,n=$("#pwNew").value,n2=$("#pwNew2").value,err=t=>{$("#pwErr").textContent=t};
   if(!o)return err("Isi kata sandi lama.");
   if((await hashPassword(o,ac.credential.salt)).hash!==ac.credential.hash)return err("Kata sandi lama tidak sesuai.");
@@ -251,8 +256,8 @@ function showOnboarding(){
  host.style.display="grid";
  host.innerHTML=`<section class="onboarding"><div class="onboard-art"><div class="art-inner"><img src="assets/avatar.png" alt="Maskot santri Belajar Nahwu"><div class="art-copy"><h1>Mau belajar nahwu?<br>GASSSS !!</h1><p>Belajarnya pakai kitab Al-Jurumiyah.</p></div></div></div><div class="onboard-form"><div class="onboard-card"><h2>${accounts.length?"Tambah akun baru":"Buat profil belajarmu"}</h2>
  <div class="field"><label>Nama panggilan</label><input id="firstName" maxlength="24" placeholder=""></div>
- <div class="field"><label>Kata sandi akun</label><input id="firstPassword" type="password" minlength="4" placeholder="Minimal 4 karakter"></div>
- <div class="field"><label>Ulangi kata sandi</label><input id="firstPassword2" type="password" placeholder="Ketik ulang kata sandi"></div>
+ <div class="field"><label>Kata sandi akun</label>${passwordInput("firstPassword",{placeholder:"Minimal 4 karakter",minlength:4})}</div>
+ <div class="field"><label>Ulangi kata sandi</label>${passwordInput("firstPassword2",{placeholder:"Ketik ulang kata sandi"})}</div>
  <button class="btn blue full" id="createFirst">Buat profil dan mulai belajar <i data-lucide="arrow-right"></i></button>
  <p class="password-note">Kata sandi ini digunakan untuk mengonfirmasi tindakan reset dan hapus akun. Kamu tidak perlu memasukkannya saat membuka aplikasi. Simpan baik-baik karna belum ada fitur pemulihan kata sandi untuk versi saat ini.</p></div></div></section>`;
  $("#createFirst").onclick=()=>createAccount($("#firstName").value,$("#firstPassword").value,$("#firstPassword2").value);
@@ -275,7 +280,7 @@ async function createAccount(name,password,password2){
  const ob=$("#onboarding");if(ob)ob.remove();$("#mobileNav").style.display="";activeTab="home";render();toast("Profil berhasil dibuat. Selamat belajar!");
 }
 function showCreateAccount(fromProfile=false){
- modal("Tambah akun baru",`<div class="field"><label>Nama panggilan</label><input id="newName" maxlength="24" placeholder="Nama pengguna"></div><div class="field"><label>Kata sandi</label><input id="newPass" type="password" placeholder="Minimal 4 karakter"></div><div class="field"><label>Ulangi kata sandi</label><input id="newPass2" type="password" placeholder="Ketik ulang kata sandi"></div><p>Progres akun baru akan terpisah dari akun lainnya.</p>`,[{label:"Batal",class:"btn ghost",action:closeModal},{label:"Buat akun",class:"btn blue",action:()=>createAccount($("#newName").value,$("#newPass").value,$("#newPass2").value).then(closeModal)}]);
+ modal("Tambah akun baru",`<div class="field"><label>Nama panggilan</label><input id="newName" maxlength="24" placeholder="Nama pengguna"></div><div class="field"><label>Kata sandi</label>${passwordInput("newPass",{placeholder:"Minimal 4 karakter",minlength:4})}</div><div class="field"><label>Ulangi kata sandi</label>${passwordInput("newPass2",{placeholder:"Ketik ulang kata sandi"})}</div><p>Progres akun baru akan terpisah dari akun lainnya.</p>`,[{label:"Batal",class:"btn ghost",action:closeModal},{label:"Buat akun",class:"btn blue",action:()=>createAccount($("#newName").value,$("#newPass").value,$("#newPass2").value).then(closeModal)}]);
 }
 function modal(title,body,actions=[]){
  overlay.innerHTML=`<div class="modal-backdrop" id="modalBackdrop"><section class="modal"><button class="modal-close" id="modalClose"><i data-lucide="x"></i></button><h2>${esc(title)}</h2>${body}<div class="modal-actions">${actions.map((a,i)=>`<button class="${a.class}" data-modal-action="${i}">${esc(a.label)}</button>`).join("")}</div></section></div>`;
@@ -283,20 +288,60 @@ function modal(title,body,actions=[]){
  $$("[data-modal-action]").forEach(b=>b.onclick=actions[Number(b.dataset.modalAction)].action);icons();
 }
 function closeModal(){overlay.innerHTML=""}
+function showInstallInstructions(){
+ const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ const isAndroid=/Android/i.test(navigator.userAgent);
+ let instructions;
+ if(isIOS)instructions="<p>Di iPhone atau iPad, buka halaman ini di Safari, ketuk tombol Bagikan, lalu pilih <b>Tambahkan ke Layar Utama</b>.</p>";
+ else if(isAndroid)instructions="<p>Di Android, buka halaman ini di Chrome, ketuk menu <b>⋮</b>, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</p>";
+ else instructions="<p>Di desktop, gunakan ikon instal di bilah alamat Chrome/Edge atau pilih <b>Instal aplikasi</b> dari menu browser.</p>";
+ modal("Instal aplikasi",`${instructions}<p>Belajar Nahwu bisa dipasang di desktop maupun ponsel pada browser yang mendukung. Jika opsi instal tidak tersedia, pastikan situs dibuka melalui HTTPS dan coba browser yang mendukung instalasi aplikasi web.</p>`,[{label:"Mengerti",class:"btn blue",action:closeModal}]);
+}
+async function installApp(){
+ if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)return toast("Aplikasi sudah terpasang di perangkat ini.");
+ if(!installPrompt)return showInstallInstructions();
+ const promptEvent=installPrompt;
+ installPrompt=null;
+ try{
+  await promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  toast(choice.outcome==="accepted"?"Aplikasi berhasil dipasang.":"Instalasi dibatalkan.");
+ }catch(error){
+  console.error("Permintaan instalasi aplikasi gagal:",error);
+  toast("Instalasi belum bisa dimulai. Coba melalui menu browser.");
+ }
+}
 async function confirmPassword(title,description,onConfirm){
- modal(title,`<p>${esc(description)}</p><div class="field"><label>Kata sandi akun</label><input id="confirmPass" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi"></div><p id="passError" style="color:#d44"></p>`,[{label:"Batal",class:"btn ghost",action:closeModal},{label:"Lanjutkan",class:"btn danger",action:async()=>{const a=account(),p=$("#confirmPass").value;if(!p)return $("#passError").textContent="Kata sandi harus diisi.";const check=await hashPassword(p,a.credential.salt);if(check.hash!==a.credential.hash)return $("#passError").textContent="Kata sandi tidak sesuai.";closeModal();onConfirm()}}]);
+ modal(title,`<p>${esc(description)}</p><div class="field"><label>Kata sandi akun</label>${passwordInput("confirmPass",{autocomplete:"current-password",placeholder:"Masukkan kata sandi"})}</div><p id="passError" style="color:#d44"></p>`,[{label:"Batal",class:"btn ghost",action:closeModal},{label:"Lanjutkan",class:"btn danger",action:async()=>{const a=account(),p=$("#confirmPass").value;if(!p)return $("#passError").textContent="Kata sandi harus diisi.";const check=await hashPassword(p,a.credential.salt);if(check.hash!==a.credential.hash)return $("#passError").textContent="Kata sandi tidak sesuai.";closeModal();onConfirm()}}]);
 }
 function accountPopup(){
  modal("Pilih akun",`<div class="account-list">${accounts.map(a=>`<div class="account-line"><span class="account-dot">${a.avatar?`<img src="${a.avatar}" alt="">`:initials(a.name)}</span><div><b>${esc(a.name)}</b><small>${a.data?.done?.length||0} materi selesai</small></div>${a.id===activeId?'<span style="font-size:10px;color:var(--blue);font-weight:800">Aktif</span>':`<button class="btn ghost" data-choose="${a.id}">Pilih</button>`}</div>`).join("")}</div>`,[{label:"Tutup",class:"btn ghost",action:closeModal},{label:"Tambah akun",class:"btn blue",action:()=>{closeModal();showCreateAccount(true)}}]);
  $$("[data-choose]").forEach(b=>b.onclick=()=>{activeId=b.dataset.choose;localStorage.setItem(ACTIVE_KEY,activeId);closeModal();activeTab="home";render();toast("Akun berhasil diganti.")});
 }
 document.addEventListener("click",e=>{
+ const toggle=e.target.closest("[data-password-toggle]");
+ if(toggle){
+  const input=toggle.closest(".password-input-wrap").querySelector("input");
+  const visible=input.type==="password";
+  input.type=visible?"text":"password";
+  toggle.setAttribute("aria-label",visible?"Sembunyikan kata sandi":"Tampilkan kata sandi");
+  toggle.setAttribute("aria-pressed",String(visible));
+  toggle.innerHTML=`<i data-lucide="${visible?"eye-off":"eye"}"></i>`;
+  icons();
+  return;
+ }
+ if(e.target.closest("#installApp")){installApp();return}
  const nav=e.target.closest("[data-nav]");if(nav){const t=nav.dataset.nav;if(t==="home"||t==="learn"||t==="practice"||t==="dictionary"||t==="profile")setNav(t)}
  const open=e.target.closest("[data-open]");if(open)tryOpen(open.dataset.open);
 });
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event});
+window.addEventListener("appinstalled",()=>{installPrompt=null});
 $("#accountButton").onclick=accountPopup;
 $("#themeToggle").onclick=()=>{localStorage.setItem("rifq.theme",(localStorage.getItem("rifq.theme")||"light")==="light"?"dark":"light");setTheme();render()};
 $("#menuToggle").onclick=()=>{modal("Menu utama",`<div class="account-list">${[["home","Beranda"],["learn","Belajar"],["dictionary","Kamus istilah"],["profile","Profil & pengaturan"]].map(x=>`<button class="lesson-card" data-menu-nav="${x[0]}">${x[1]} <i data-lucide="chevron-right"></i></button>`).join("")}</div>`,[{label:"Tutup",class:"btn ghost",action:closeModal}]);$$("[data-menu-nav]").forEach(b=>b.onclick=()=>{closeModal();setNav(b.dataset.menuNav)})};
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
+ navigator.serviceWorker.register("./service-worker.js").catch(error=>console.error("Service worker gagal didaftarkan:",error));
+}
 async function init(){
  try{if(window.LESSONS)lessons=window.LESSONS;else{const res=await fetch("data/lessons.json");if(!res.ok)throw new Error("Tidak dapat membaca data materi");lessons=await res.json()}}
  catch(e){view.innerHTML=`<div class="empty-state"><b>Materi belum bisa dimuat.</b><p>Pastikan file <code>data/lessons.js</code> ada dan tidak rusak.</p></div>`;return}

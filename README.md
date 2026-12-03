@@ -1,6 +1,7 @@
 # Belajar Nahwu — Web Al-Ajrumiyyah
 
 Buka `index.html` dengan klik dua kali. Tidak perlu server (data materi ada di `data/lessons.js`).
+Untuk memasang aplikasi web, jalankan melalui HTTPS atau `localhost` (service worker tidak aktif saat halaman dibuka langsung dari file). Di browser yang mendukung, aplikasi dapat dipasang di desktop maupun ponsel; browser lain menyediakan petunjuk instalasi dari menu Profil.
 Untuk uji lewat HP di jaringan yang sama: `python3 -m http.server 8000` lalu buka `http://IP-KOMPUTER:8000`.
 
 ## Struktur
