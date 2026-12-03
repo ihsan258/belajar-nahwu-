@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6fb"><meta name="description" content="Ruang belajar interaktif Matan Al-Ajrumiyyah.">
+  <title>Belajar Nahwu — Al-Ajrumiyyah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-nav="home"><span class="brand-mark" id="brandAvatar"><span>ن</span></span><span><b id="brandName">Belajar Nahwu</b><small>Ruang belajar nahwu</small></span></a>
+      <div class="side-label">MENU BELAJAR</div>
+      <nav class="side-nav">
+        <button data-nav="home" class="nav-item active"><i data-lucide="layout-dashboard"></i>Beranda</button>
+        <button data-nav="learn" class="nav-item"><i data-lucide="book-open"></i>Belajar</button>
+        <button data-nav="dictionary" class="nav-item"><i data-lucide="library"></i>Kamus istilah</button>
+      </nav>
+      <div class="side-label side-label-spaced">AKUN</div>
+      <button data-nav="profile" class="nav-item"><i data-lucide="user-round"></i>Profil & pengaturan</button>
+      <a class="github-link" href="https://github.com/ihsan258/belajar-nahwu-" target="_blank" rel="noopener noreferrer" aria-label="Buka repository Belajar Nahwu di GitHub" title="GitHub">
+        <i data-lucide="github"></i>
+      </a>
+    </aside>
+    <main class="workspace">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+        <div class="crumb" id="breadcrumb">Beranda <span>/</span> Ringkasan</div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" title="Ganti tema"><i data-lucide="moon"></i></button>
+          <button class="account-switch" id="accountButton"><span class="account-dot" id="accountInitial">S</span><span id="accountName">Santri</span><i data-lucide="chevron-down"></i></button>
+        </div>
+      </header>
+      <section id="view" class="view"></section>
+    </main>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <button data-nav="home" class="active"><i data-lucide="house"></i><span>Beranda</span></button>
+    <button data-nav="learn"><i data-lucide="book-open"></i><span>Belajar</span></button>
+    <button data-nav="dictionary"><i data-lucide="library"></i><span>Kamus</span></button>
+    <button data-nav="profile"><i data-lucide="user-round"></i><span>Profil</span></button>
+  </nav>
+  <div id="overlay-root"></div>
+  <script src="assets/lucide.min.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="app.js"></script>
+</body></html>

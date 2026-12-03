@@ -1,0 +1,9 @@
+{
+  "name": "Belajar Nahwu — Al-Ajrumiyyah",
+  "short_name": "Belajar Nahwu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f5fa",
+  "theme_color": "#3939ee",
+  "icons": []
+}
