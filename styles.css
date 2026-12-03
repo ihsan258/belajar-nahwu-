@@ -191,3 +191,16 @@ button.button-tap{animation:button-tap 360ms cubic-bezier(.2,.8,.2,1)}
  .hero-quote-mode .hero-copy{width:min(760px,calc(100% - 270px));max-width:none}
  .hero-quote-mode .hero-quote{max-width:100%;font-size:clamp(18px,1.8vw,24px)}
 }
+.hero .hero-welcome{font:800 clamp(27px,3.5vw,39px)/1.14 "Plus Jakarta Sans";letter-spacing:-1.2px;margin:0;color:#e4e4ff}
+.hero-first-visit{min-height:300px}
+.hero-first-visit .hero-avatar{bottom:0}
+@media(max-width:760px){
+ .hero .hero-welcome{font-size:27px}
+ .hero-first-visit{min-height:260px}
+ .hero-first-visit .hero-copy{max-width:calc(100% - 110px)}
+}
+@media(max-width:420px){
+ .hero .hero-welcome{font-size:24px}
+}
+.article p,.article li{font-size:15px}
+.article p .ar-in,.article li .ar-in{font-size:1.26em}
