@@ -293,7 +293,7 @@ function showInstallInstructions(){
  const isAndroid=/Android/i.test(navigator.userAgent);
  let instructions;
  if(isIOS)instructions="<p>Buka halaman ini di Safari, ketuk <b>Bagikan</b>, lalu pilih <b>Tambahkan ke Layar Utama</b>.</p>";
- else if(isAndroid)instructions="<p>Buka menu Chrome <b>⋮</b>, lalu pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</p>";
+ else if(isAndroid)instructions="<p>Buka menu Chrome <b>⋮</b>, lalu pilih <b>Instal aplikasi</b>. Opsi <b>Tambahkan ke layar utama</b> bisa hanya membuat shortcut.</p>";
  else instructions="<p>Pilih ikon instal di bilah alamat atau <b>Instal aplikasi</b> dari menu Chrome/Edge.</p>";
  modal("Instal aplikasi",instructions,[{label:"Mengerti",class:"btn blue",action:closeModal}]);
 }
