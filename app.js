@@ -75,7 +75,7 @@ function syncAccount(){
  const brandName=$("#brandName");if(brandName)brandName.textContent=a?.name||"Belajar Nahwu";
  const brandAvatar=$("#brandAvatar");if(brandAvatar)brandAvatar.innerHTML=a?.avatar?`<img src="${a.avatar}" alt="">`:`<span>ن</span>`;
 }
-function setTheme(){const t=localStorage.getItem("rifq.theme")||"light";document.documentElement.dataset.theme=t;$("#themeToggle").innerHTML=t==="dark"?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';icons()}
+function setTheme(){const t=localStorage.getItem("rifq.theme")||"light";document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#111126":"#f4f5fa";$("#themeToggle").innerHTML=t==="dark"?'<i data-lucide="sun"></i>':'<i data-lucide="moon"></i>';icons()}
 function markdown(md){
  const lines=String(md||"").replace(/\r/g,"").split("\n");let out="",list=null,table=[];
  const flushList=()=>{if(list){out+=`</${list}>`;list=null}};
