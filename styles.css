@@ -136,3 +136,33 @@
 .password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:var(--muted)}
 .password-toggle:hover{background:var(--line);color:var(--ink)}
 .password-toggle svg{width:17px;height:17px}
+@media(max-width:760px){
+ .mobile-nav button.nav-bounce>svg{animation:mobile-nav-bounce 520ms cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes mobile-nav-bounce{
+ 0%,100%{transform:translateY(0) scale(1)}
+ 28%{transform:translateY(-2px) scale(1.05)}
+ 58%{transform:translateY(0) scale(.98)}
+ 82%{transform:translateY(-.5px) scale(1.01)}
+}
+@media(prefers-reduced-motion:reduce){
+ .mobile-nav button.nav-bounce>svg{animation:none}
+ .duo-footer .duo-main-btn{transition:none}
+}
+.duo-footer .duo-main-btn{transition:transform 220ms cubic-bezier(.2,.8,.2,1),opacity .12s}
+.duo-footer .duo-main-btn:active:not(:disabled){transform:translateY(2px) scale(.99)}
+button{transition:transform 180ms cubic-bezier(.2,.8,.2,1),filter 180ms ease}
+@media(hover:hover){
+ button:hover:not(:disabled){filter:brightness(1.035)}
+}
+button:active:not(:disabled){filter:brightness(.97)}
+button.button-tap{animation:button-tap 360ms cubic-bezier(.2,.8,.2,1)}
+@keyframes button-tap{
+ 0%,100%{scale:1}
+ 35%{scale:.94}
+ 72%{scale:1.025}
+}
+@media(prefers-reduced-motion:reduce){
+ button{transition:none!important}
+ button.button-tap{animation:none}
+}

@@ -318,6 +318,23 @@ function accountPopup(){
  modal("Pilih akun",`<div class="account-list">${accounts.map(a=>`<div class="account-line"><span class="account-dot">${a.avatar?`<img src="${a.avatar}" alt="">`:initials(a.name)}</span><div><b>${esc(a.name)}</b><small>${a.data?.done?.length||0} materi selesai</small></div>${a.id===activeId?'<span style="font-size:10px;color:var(--blue);font-weight:800">Aktif</span>':`<button class="btn ghost" data-choose="${a.id}">Pilih</button>`}</div>`).join("")}</div>`,[{label:"Tutup",class:"btn ghost",action:closeModal},{label:"Tambah akun",class:"btn blue",action:()=>{closeModal();showCreateAccount(true)}}]);
  $$("[data-choose]").forEach(b=>b.onclick=()=>{activeId=b.dataset.choose;localStorage.setItem(ACTIVE_KEY,activeId);closeModal();activeTab="home";render();toast("Akun berhasil diganti.")});
 }
+function animateButton(button){
+ if(button.disabled||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ button.classList.remove("button-tap");
+ void button.offsetWidth;
+ button.classList.add("button-tap");
+}
+function animateButtonEvent(event){
+ const button=event.target instanceof Element?event.target.closest("button"):null;
+ if(button)animateButton(button);
+}
+document.addEventListener("pointerdown",animateButtonEvent,true);
+document.addEventListener("keydown",event=>{
+ if(event.key==="Enter"||event.key===" ")animateButtonEvent(event);
+},true);
+document.addEventListener("animationend",event=>{
+ if(event.animationName==="button-tap")event.target.classList.remove("button-tap");
+},true);
 document.addEventListener("click",e=>{
  const toggle=e.target.closest("[data-password-toggle]");
  if(toggle){
@@ -331,7 +348,19 @@ document.addEventListener("click",e=>{
   return;
  }
  if(e.target.closest("#installApp")){installApp();return}
- const nav=e.target.closest("[data-nav]");if(nav){const t=nav.dataset.nav;if(t==="home"||t==="learn"||t==="practice"||t==="dictionary"||t==="profile")setNav(t)}
+ const nav=e.target.closest("[data-nav]");
+ if(nav){
+  const t=nav.dataset.nav;
+  if(t==="home"||t==="learn"||t==="practice"||t==="dictionary"||t==="profile"){
+   if(nav.closest("#mobileNav")){
+   nav.classList.remove("nav-bounce");
+   void nav.offsetWidth;
+   nav.classList.add("nav-bounce");
+   setTimeout(()=>nav.classList.remove("nav-bounce"),520);
+   }
+   setNav(t);
+  }
+ }
  const open=e.target.closest("[data-open]");if(open)tryOpen(open.dataset.open);
 });
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event});
