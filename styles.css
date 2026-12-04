@@ -204,6 +204,3 @@ button.button-tap{animation:button-tap 360ms cubic-bezier(.2,.8,.2,1)}
 }
 .article p,.article li{font-size:15px}
 .article p .ar-in,.article li .ar-in{font-size:1.26em}
-@media(max-width:760px){
- .mobile-nav{padding-bottom:max(24px,env(safe-area-max-inset-bottom,24px))}
-}
