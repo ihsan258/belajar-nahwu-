@@ -5,6 +5,7 @@ const DB_KEY="rifq.accounts.v1", ACTIVE_KEY="rifq.active.v1";
 const view=$("#view"), overlay=$("#overlay-root");
 let lessons=[], currentLesson=null, quizState=null, activeTab="home", searchTerm="";
 let homeContentMode="greeting";
+let completedExpanded=false;
 let accounts=read(DB_KEY,[]), activeId=localStorage.getItem(ACTIVE_KEY), profileMenu=false;
 let installPrompt=null;
 const palettes=["#b9efd5","#ffb8dc","#ffda55","#c9c9ff","#b8e8f1","#f6d3a9"];
@@ -144,7 +145,7 @@ function render(){
 }
 function homeView(){
  const d=state().done,percent=Math.round(d.length/lessons.length*100),next=lessons.find(l=>!d.includes(l.id))||lessons[0];
- const latest=lessons.filter(l=>d.includes(l.id)).slice(-3).reverse();
+ const completed=d.map(id=>lessons.find(l=>l.id===id)).filter(Boolean);
  const st0=state(),wk=weekDays(st0),wn=wk.filter(x=>x.on).length,did=wk.some(x=>x.on&&x.today);
  const firstHomeVisit=st0.homeVisits===0,showQuote=!firstHomeVisit&&homeContentMode==="quote";
  const quoteIndex=Number.isInteger(st0.homeQuoteIndex)?st0.homeQuoteIndex:0,quote=HOME_QUOTES[quoteIndex%HOME_QUOTES.length];
@@ -166,10 +167,12 @@ function homeView(){
    <div class="progress-caption"><span>Perjalanan belajar</span><b>${percent}%</b></div><div class="progress-track"><i style="width:${percent}%"></i></div>
    <button class="btn blue full" data-nav="learn">Jelajahi semua materi <i data-lucide="arrow-up-right"></i></button>
   </section>
-  <section class="panel"><h2 class="panel-title">Materi yang sudah dipelajari</h2><p class="panel-sub">Terus jaga ritme belajarmu.</p>
-   ${latest.length?latest.map(l=>`<div class="lesson-row"><div class="lesson-number ${lessonWrong(l.id)?"mistake":"perfect"}">✓</div><div class="lesson-meta"><b>${fmt(l.title)}</b><small>Materi ${l.id}</small></div></div>`).join(""):`<div class="empty-state"><i data-lucide="book-open"></i><b>Belum ada materi selesai</b><p>Mulai dari materi pertama, ya.</p></div>`}
+  <section class="panel">
+   ${completed.length?`<button class="completed-toggle ${completedExpanded?"expanded":""}" id="completedToggle" ${completed.length<2?"disabled":""} aria-expanded="${completedExpanded}"><b>Materi yang sudah dipelajari</b><i data-lucide="chevron-right"></i></button><div class="completed-list">${(completedExpanded?completed:completed.slice(0,1)).map(l=>`<div class="lesson-row"><div class="lesson-number ${lessonWrong(l.id)?"mistake":"perfect"}">✓</div><div class="lesson-meta"><b>${fmt(l.title)}</b><small>Materi ${l.id}</small></div></div>`).join("")}</div>`:`<div class="empty-state"><i data-lucide="book-open"></i><b>Belum ada materi selesai</b><p>Mulai dari materi pertama, ya.</p></div>`}
   </section>
  </div>`;
+ const completedToggle=$("#completedToggle");
+ if(completedToggle&&!completedToggle.disabled)completedToggle.onclick=()=>{completedExpanded=!completedExpanded;homeView();icons()};
 }
 let filterMode="all";
 const lessonWrong=id=>(state().wrong||[]).filter(w=>w.lid===id&&w.kind==="mc").length;
@@ -191,7 +194,8 @@ function renderLessonResults(){
  if(!res.length){$("#lessonResults").innerHTML=`<div class="empty-state"><i data-lucide="search-x"></i><b>Materi tidak ditemukan</b><p>Coba kata kunci atau filter yang berbeda.</p></div>`;icons();return}
  $("#lessonResults").innerHTML=[...new Set(res.map(l=>l.section))].map(sec=>{
   const all=lessons.filter(l=>l.section===sec);
-  return `<div class="sec-head"><h3>${esc(sec)}</h3><span>${all.filter(l=>d.includes(l.id)).length}/${all.length} selesai</span></div><div class="lesson-list">${res.filter(l=>l.section===sec).map(l=>{const w=lessonWrong(l.id);return `<button class="lesson-card" data-open="${l.id}"><span class="lesson-number ${d.includes(l.id)?(w?"mistake":"perfect"):""}" title="${d.includes(l.id)?(w?"Selesai, masih ada yang salah":"Selesai, benar semua"):""}">${d.includes(l.id)?"✓":String(l.id).padStart(2,"0")}</span><span><b>${fmt(l.title)}</b><small>${l.questions.length} soal${sc[l.id]!==undefined?` · skor ${Math.min(sc[l.id],l.questions.length)}/${l.questions.length}`:""}${w?` · ${w} perlu diulang`:""}${!d.includes(l.id)&&(state().skipped||[]).includes(l.id)?" · dilewati":""}</small></span><i data-lucide="chevron-right" style="margin-left:auto;width:16px;color:var(--muted)"></i></button>`}).join("")}</div>`}).join("");
+  return `<div class="sec-head"><h3>${esc(sec)}</h3><span>${all.filter(l=>d.includes(l.id)).length}/${all.length} selesai</span></div><div class="lesson-list">${res.filter(l=>l.section===sec).map(l=>{const w=lessonWrong(l.id),review=filterMode==="redo"&&w>0;return `<button class="lesson-card" ${review?`data-review-lesson="${l.id}"`:`data-open="${l.id}"`}><span class="lesson-number ${d.includes(l.id)?(w?"mistake":"perfect"):""}" title="${d.includes(l.id)?(w?"Selesai, masih ada yang salah":"Selesai, benar semua"):""}">${d.includes(l.id)?"✓":String(l.id).padStart(2,"0")}</span><span><b>${fmt(l.title)}</b><small>${l.questions.length} soal${sc[l.id]!==undefined?` · skor ${Math.min(sc[l.id],l.questions.length)}/${l.questions.length}`:""}${w?` · ${w} perlu diulang`:""}${review?" · ketuk untuk langsung mengulang soal salah":""}${!d.includes(l.id)&&(state().skipped||[]).includes(l.id)?" · dilewati":""}</small></span><i data-lucide="chevron-right" style="margin-left:auto;width:16px;color:var(--muted)"></i></button>`}).join("")}</div>`}).join("");
+ $$("[data-review-lesson]",$("#lessonResults")).forEach(b=>b.onclick=()=>startLessonReview(b.dataset.reviewLesson));
  icons();
 }
 function openLesson(id){
@@ -209,6 +213,13 @@ const mkItems=l=>l.questions.map((q,i)=>({kind:"mc",lid:l.id,i,q}));
 const sameQ=(w,it)=>w.lid===it.lid&&w.kind===it.kind&&w.i===it.i;
 function newQuiz(lesson,items,review){quizState={lesson,items,index:0,stage:0,selected:null,ok:false,correct:0,hearts:MAX_HEARTS,review,say:"",missed:[]};renderQuiz()}
 function startQuiz(l){newQuiz(l,mkItems(l),false)}
+function startLessonReview(id){
+ const lesson=lessons.find(l=>l.id===Number(id));
+ if(!lesson)return toast("Materi tidak ditemukan.");
+ const items=(state().wrong||[]).filter(w=>w.kind==="mc"&&w.lid===lesson.id).map(w=>lesson.questions[w.i]?{kind:"mc",lid:lesson.id,i:w.i,q:lesson.questions[w.i]}:null).filter(Boolean);
+ if(!items.length)return toast("Soal yang perlu diulang sudah tidak tersedia.");
+ newQuiz(lesson,items,true);
+}
 function startReview(){
  const items=(state().wrong||[]).filter(k=>k.kind==="mc").map(k=>{const l=lessons.find(x=>x.id===k.lid);return l&&l.questions[k.i]?{kind:"mc",lid:l.id,i:k.i,q:l.questions[k.i]}:null}).filter(Boolean).slice(0,10);
  if(!items.length)return toast("Belum ada soal yang perlu diulang.");
