@@ -99,7 +99,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "Karena يَكْتُبُوا termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
+      "text": "Karena يَكْتُبُونَ termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
      },
      {
       "label": "B",
@@ -225,7 +225,7 @@ window.LESSONS = [
     },
     {
      "label": "C",
-     "text": "مِنْ: Huruf; الْبَيْتِ: Isim; # BAGIAN 2 — I'rab dan Tanda-Tandanya; Sumber: Al-Ajrumiyyah, halaman 16–19.&#x20;; al-jurmiyah.pdf"
+     "text": "مِنْ: Huruf; الْبَيْتِ: Isim."
     },
     {
      "label": "D",
@@ -313,7 +313,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "\\; Khafadh, tanwin, dan masuknya alif lam."
+      "text": "Khafadh, tanwin, dan masuknya alif lam."
      },
      {
       "label": "B",
@@ -439,7 +439,7 @@ window.LESSONS = [
      },
      {
       "label": "C",
-      "text": "\\; Khafadh, tanwin, dan masuknya alif lam."
+      "text": "Khafadh, tanwin, dan masuknya alif lam."
      },
      {
       "label": "D",
@@ -571,7 +571,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "مِنْ: Huruf; الْبَيْتِ: Isim; # BAGIAN 2 — I'rab dan Tanda-Tandanya; Sumber: Al-Ajrumiyyah, halaman 16–19.&#x20;; al-jurmiyah.pdf"
+      "text": "مِنْ: Huruf; الْبَيْتِ: Isim."
      },
      {
       "label": "B",
@@ -671,11 +671,11 @@ window.LESSONS = [
      },
      {
       "label": "B",
-      "text": "\\; Isim tatsniyah, jama' mudzakkar salim, asmaul khamsah, dan af'alul khamsah; # BAGIAN 3 — Fi'il dan Isim-Isim yang Dirafa'kan; Sumber: Al-Ajrumiyyah, halaman 19–22.&#x20;; al-jurmiyah.pdf"
+      "text": "Isim tatsniyah, jama' mudzakkar salim, asmaul khamsah, dan af'alul khamsah."
      },
      {
       "label": "C",
-      "text": "\\; Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
+      "text": "Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
      },
      {
       "label": "D",
@@ -797,7 +797,7 @@ window.LESSONS = [
      },
      {
       "label": "D",
-      "text": "\\; Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
+      "text": "Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
      }
     ],
     "answer": "B"
@@ -811,7 +811,7 @@ window.LESSONS = [
      },
      {
       "label": "B",
-      "text": "Karena يَكْتُبُوا termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
+      "text": "Karena يَكْتُبُونَ termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
      },
      {
       "label": "C",
@@ -903,7 +903,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "\\; Isim tatsniyah, jama' mudzakkar salim, asmaul khamsah, dan af'alul khamsah; # BAGIAN 3 — Fi'il dan Isim-Isim yang Dirafa'kan; Sumber: Al-Ajrumiyyah, halaman 19–22.&#x20;; al-jurmiyah.pdf"
+      "text": "Isim tatsniyah, jama' mudzakkar salim, asmaul khamsah, dan af'alul khamsah."
      },
      {
       "label": "B",
@@ -915,7 +915,7 @@ window.LESSONS = [
      },
      {
       "label": "D",
-      "text": "\\; Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
+      "text": "Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
      }
     ],
     "answer": "B"
@@ -925,7 +925,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "Karena يَكْتُبُوا termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
+      "text": "Karena يَكْتُبُونَ termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
      },
      {
       "label": "B",
@@ -1025,11 +1025,11 @@ window.LESSONS = [
      },
      {
       "label": "B",
-      "text": "\\; Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
+      "text": "Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
      },
      {
       "label": "C",
-      "text": "\\; Isim tatsniyah, jama' mudzakkar salim, asmaul khamsah, dan af'alul khamsah; # BAGIAN 3 — Fi'il dan Isim-Isim yang Dirafa'kan; Sumber: Al-Ajrumiyyah, halaman 19–22.&#x20;; al-jurmiyah.pdf"
+      "text": "Isim tatsniyah, jama' mudzakkar salim, asmaul khamsah, dan af'alul khamsah."
      },
      {
       "label": "D",
@@ -1157,7 +1157,7 @@ window.LESSONS = [
     "answer": "B"
    },
    {
-    "question": "Mengapa kata يَكْتُبُوا menjadi يَكْتُبُوا tanpa nun setelah dimasuki لَمْ?",
+    "question": "Mengapa kata يَكْتُبُونَ menjadi يَكْتُبُوا tanpa nun setelah dimasuki لَمْ?",
     "options": [
      {
       "label": "A",
@@ -1169,7 +1169,7 @@ window.LESSONS = [
      },
      {
       "label": "C",
-      "text": "Karena يَكْتُبُوا termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
+      "text": "Karena يَكْتُبُونَ termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
      },
      {
       "label": "D",
@@ -1257,7 +1257,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "\\; Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
+      "text": "Isim mufrad, jama' taksir, jama' muannats salim, dan fi'il mudhari' yang tidak bersambung dengan sesuatu di akhirnya."
      },
      {
       "label": "B",
@@ -1279,7 +1279,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "\\; Isim tatsniyah, jama' mudzakkar salim, asmaul khamsah, dan af'alul khamsah; # BAGIAN 3 — Fi'il dan Isim-Isim yang Dirafa'kan; Sumber: Al-Ajrumiyyah, halaman 19–22.&#x20;; al-jurmiyah.pdf"
+      "text": "Isim tatsniyah, jama' mudzakkar salim, asmaul khamsah, dan af'alul khamsah."
      },
      {
       "label": "B",
@@ -2109,7 +2109,7 @@ window.LESSONS = [
      },
      {
       "label": "B",
-      "text": "الطَّالِبَ: Maf'ul bih pertama, manshub; مُجْتَهِدًا: Maf'ul bih kedua, manshub; # BAGIAN 4 — Tawabi' dan Pembahasan Na'at; Sumber: Al-Ajrumiyyah, halaman 22–24.&#x20;; al-jurmiyah.pdf"
+      "text": "الطَّالِبَ: Maf'ul bih pertama, manshub; مُجْتَهِدًا: Maf'ul bih kedua, manshub."
      },
      {
       "label": "C",
@@ -2699,7 +2699,7 @@ window.LESSONS = [
      },
      {
       "label": "B",
-      "text": "Karena badal termasuk tawabi', yaitu kata yang mengikuti kata sebelumnya dalam hukum i'rab; # BAGIAN 5 — Isim-Isim yang Dinashabkan (الْمَنْصُوبَاتُ); Sumber: Al-Ajrumiyyah, halaman 24–27.&#x20;; al-jurmiyah.pdf"
+      "text": "Karena badal termasuk tawabi', yaitu kata yang mengikuti kata sebelumnya dalam hukum i'rab."
      },
      {
       "label": "C",
@@ -2825,7 +2825,7 @@ window.LESSONS = [
      },
      {
       "label": "D",
-      "text": "\\; Khafadh, tanwin, dan masuknya alif lam."
+      "text": "Khafadh, tanwin, dan masuknya alif lam."
      }
     ],
     "answer": "A"
@@ -3757,11 +3757,11 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "Karena badal termasuk tawabi', yaitu kata yang mengikuti kata sebelumnya dalam hukum i'rab; # BAGIAN 5 — Isim-Isim yang Dinashabkan (الْمَنْصُوبَاتُ); Sumber: Al-Ajrumiyyah, halaman 24–27.&#x20;; al-jurmiyah.pdf"
+      "text": "Karena badal termasuk tawabi', yaitu kata yang mengikuti kata sebelumnya dalam hukum i'rab."
      },
      {
       "label": "B",
-      "text": "Karena isim tersebut merupakan isim laa yang bertemu langsung dengan laa nafiyah lil jins dan dibaca manshub tanpa tanwin menurut kaidah yang dijelaskan dalam kitab; # BAGIAN 6 — Munada, Maf'ul dan Isim-Isim yang Dijarkan; Sumber: Al-Ajrumiyyah, halaman 28–29.&#x20;; al-jurmiyah.pdf"
+      "text": "Karena isim tersebut merupakan isim laa yang bertemu langsung dengan laa nafiyah lil jins dan dibaca manshub tanpa tanwin menurut kaidah yang dijelaskan dalam kitab."
      },
      {
       "label": "C",
@@ -3975,7 +3975,7 @@ window.LESSONS = [
      },
      {
       "label": "B",
-      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur; Contoh كِتَابُ زَيْدٍ:; كِتَابُ: Mudhaf; زَيْدٍ: Mudhaf ilaih."
+      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur. Contoh كِتَابُ زَيْدٍ: كِتَابُ adalah mudhaf dan زَيْدٍ adalah mudhaf ilaih."
      },
      {
       "label": "C",
@@ -4097,7 +4097,7 @@ window.LESSONS = [
      },
      {
       "label": "C",
-      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur; Contoh كِتَابُ زَيْدٍ:; كِتَابُ: Mudhaf; زَيْدٍ: Mudhaf ilaih."
+      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur. Contoh كِتَابُ زَيْدٍ: كِتَابُ adalah mudhaf dan زَيْدٍ adalah mudhaf ilaih."
      },
      {
       "label": "D",
@@ -4709,7 +4709,7 @@ window.LESSONS = [
      },
      {
       "label": "C",
-      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur; Contoh كِتَابُ زَيْدٍ:; كِتَابُ: Mudhaf; زَيْدٍ: Mudhaf ilaih."
+      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur. Contoh كِتَابُ زَيْدٍ: كِتَابُ adalah mudhaf dan زَيْدٍ adalah mudhaf ilaih."
      },
      {
       "label": "D",
@@ -4721,3 +4721,4 @@ window.LESSONS = [
   ]
  }
 ];
+ 
