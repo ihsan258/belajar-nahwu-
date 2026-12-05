@@ -99,7 +99,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "Karena يَكْتُبُونَ termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
+      "text": "Karena يَكْتُبُوا termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
      },
      {
       "label": "B",
@@ -811,7 +811,7 @@ window.LESSONS = [
      },
      {
       "label": "B",
-      "text": "Karena يَكْتُبُونَ termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
+      "text": "Karena يَكْتُبُوا termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
      },
      {
       "label": "C",
@@ -925,7 +925,7 @@ window.LESSONS = [
     "options": [
      {
       "label": "A",
-      "text": "Karena يَكْتُبُونَ termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
+      "text": "Karena يَكْتُبُوا termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
      },
      {
       "label": "B",
@@ -1157,7 +1157,7 @@ window.LESSONS = [
     "answer": "B"
    },
    {
-    "question": "Mengapa kata يَكْتُبُونَ menjadi يَكْتُبُوا tanpa nun setelah dimasuki لَمْ?",
+    "question": "Mengapa kata يَكْتُبُوا menjadi يَكْتُبُوا tanpa nun setelah dimasuki لَمْ?",
     "options": [
      {
       "label": "A",
@@ -1169,7 +1169,7 @@ window.LESSONS = [
      },
      {
       "label": "C",
-      "text": "Karena يَكْتُبُونَ termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
+      "text": "Karena يَكْتُبُوا termasuk af'alul khamsah. Ketika dijazmkan, tanda jazm-nya adalah membuang nun."
      },
      {
       "label": "D",
@@ -3975,7 +3975,7 @@ window.LESSONS = [
      },
      {
       "label": "B",
-      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur. Contoh كِتَابُ زَيْدٍ: كِتَابُ adalah mudhaf dan زَيْدٍ adalah mudhaf ilaih."
+      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur; Contoh كِتَابُ زَيْدٍ:; كِتَابُ: Mudhaf; زَيْدٍ: Mudhaf ilaih."
      },
      {
       "label": "C",
@@ -4097,7 +4097,7 @@ window.LESSONS = [
      },
      {
       "label": "C",
-      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur. Contoh كِتَابُ زَيْدٍ: كِتَابُ adalah mudhaf dan زَيْدٍ adalah mudhaf ilaih."
+      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur; Contoh كِتَابُ زَيْدٍ:; كِتَابُ: Mudhaf; زَيْدٍ: Mudhaf ilaih."
      },
      {
       "label": "D",
@@ -4709,7 +4709,7 @@ window.LESSONS = [
      },
      {
       "label": "C",
-      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur. Contoh كِتَابُ زَيْدٍ: كِتَابُ adalah mudhaf dan زَيْدٍ adalah mudhaf ilaih."
+      "text": "Mudhaf adalah isim pertama dalam susunan idhafah, sedangkan mudhaf ilaih adalah isim kedua yang berstatus majrur; Contoh كِتَابُ زَيْدٍ:; كِتَابُ: Mudhaf; زَيْدٍ: Mudhaf ilaih."
      },
      {
       "label": "D",
