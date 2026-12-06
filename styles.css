@@ -139,6 +139,7 @@
 .password-toggle:hover{background:var(--line);color:var(--ink)}
 .password-toggle svg{width:17px;height:17px}
 @media(max-width:760px){
+ .mobile-nav button{-webkit-tap-highlight-color:transparent}
  .mobile-nav button.nav-bounce>svg{animation:mobile-nav-bounce 520ms cubic-bezier(.2,.8,.2,1)}
 }
 @keyframes mobile-nav-bounce{
